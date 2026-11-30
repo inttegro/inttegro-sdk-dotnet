@@ -19,6 +19,12 @@ public class PayoutsResource
         return _client.PostResourceAsync<PayoutSettingsMutation>("/payouts/set_destinations", "settings", payload, cancellationToken);
     }
 
+    public Task<PayoutSettingsMutation> SetLimitsAsync(SetPayoutLimitsRequest payload, CancellationToken cancellationToken = default) =>
+        _client.PostResourceAsync<PayoutSettingsMutation>("/payouts/set_limits", "settings", payload, cancellationToken);
+
+    public Task<PayoutSettingsMutation> SetBTAgingSpecAsync(SetPayoutBTAgingSpecRequest payload, CancellationToken cancellationToken = default) =>
+        _client.PostResourceAsync<PayoutSettingsMutation>("/payouts/set_bt_aging_spec", "settings", payload, cancellationToken);
+
     public Task<PayoutSettingsLookup> SettingsAsync(CancellationToken cancellationToken = default) =>
         _client.PostResourceAsync<PayoutSettingsLookup>("/payouts/settings", "settings", new { }, cancellationToken);
 

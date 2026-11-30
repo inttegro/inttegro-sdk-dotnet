@@ -276,6 +276,20 @@ public class InttegroClientTests
         await client.PaymentMethods.SettingsAsync();
 
         await client.Payouts.SetDestinationsAsync(new PayoutDestinations { GHS = "dest" });
+        await client.Payouts.SetLimitsAsync(new SetPayoutLimitsRequest
+        {
+            Limits = new PayoutLimitsInput
+            {
+                Amount = new PayoutAmountLimitsInput
+                {
+                    GHS = new PayoutAmountRangeInput { Min = 25000, Max = 500000 }
+                }
+            }
+        });
+        await client.Payouts.SetBTAgingSpecAsync(new SetPayoutBTAgingSpecRequest
+        {
+            BTAgingSpec = new PayoutBTAgingSpecSelection { Id = PayoutBTAgingSpecId.Hourly48 }
+        });
         await client.Payouts.SettingsAsync();
         await client.Payouts.DisableAutomaticAsync();
         await client.Payouts.EnableAutomaticAsync();
@@ -424,6 +438,8 @@ public class InttegroClientTests
             "/payment_methods/delete",
             "/payment_methods/settings",
             "/payouts/set_destinations",
+            "/payouts/set_limits",
+            "/payouts/set_bt_aging_spec",
             "/payouts/settings",
             "/payouts/disable",
             "/payouts/enable",
@@ -878,7 +894,7 @@ public class InttegroClientTests
 
             "/payouts/page" => "{\"page\":{}}",
             "/payouts/lookup" or "/payouts/schedule" or "/payouts/cancel" => "{\"payout\":{}}",
-            var value when value.StartsWith("/payouts/", StringComparison.Ordinal) => "{\"settings\":{\"limits\":{\"amount\":{\"min\":{\"currency\":\"ghs\",\"value\":25000},\"max\":{\"currency\":\"ghs\",\"value\":9999999}}}}}",
+            var value when value.StartsWith("/payouts/", StringComparison.Ordinal) => "{\"settings\":{\"limits\":{\"amount\":{\"ghs\":{\"min\":{\"value\":25000},\"max\":{\"value\":9999999}}}}}}",
 
             "/balance_transactions/page" => "{\"page\":{}}",
             "/balance_transactions/lookup" => "{\"transaction\":{}}",

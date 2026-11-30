@@ -10,6 +10,37 @@ public sealed class PayoutSetDestinationsRequest
     public PayoutDestinations? Destinations { get; set; }
 }
 
+public sealed class PayoutAmountRangeInput
+{
+    [JsonPropertyName("min")] public required long Min { get; set; }
+    [JsonPropertyName("max")] public required long Max { get; set; }
+}
+
+public sealed class PayoutAmountLimitsInput
+{
+    [JsonPropertyName("ghs")] public required PayoutAmountRangeInput GHS { get; set; }
+}
+
+public sealed class PayoutLimitsInput
+{
+    [JsonPropertyName("amount")] public required PayoutAmountLimitsInput Amount { get; set; }
+}
+
+public sealed class SetPayoutLimitsRequest
+{
+    [JsonPropertyName("limits")] public required PayoutLimitsInput Limits { get; set; }
+}
+
+public sealed class PayoutBTAgingSpecSelection
+{
+    [JsonPropertyName("id")] public required PayoutBTAgingSpecId Id { get; set; }
+}
+
+public sealed class SetPayoutBTAgingSpecRequest
+{
+    [JsonPropertyName("bt_aging_spec")] public required PayoutBTAgingSpecSelection BTAgingSpec { get; set; }
+}
+
 /// <summary>Complete payout settings returned by the settings endpoint.</summary>
 public sealed class PayoutSettingsLookup
 {
@@ -49,17 +80,29 @@ public sealed class PayoutSettingsMutation
 public sealed class PayoutSettingsLimits
 {
     [JsonPropertyName("amount")]
-    public required PayoutAmountLimits Amount { get; set; }
+    public required PayoutAmountLimitsByCurrency Amount { get; set; }
+}
+
+public sealed class PayoutAmountLimitsByCurrency
+{
+    [JsonPropertyName("ghs")]
+    public required PayoutAmountLimits GHS { get; set; }
 }
 
 /// <summary>Inclusive payout amount range.</summary>
 public sealed class PayoutAmountLimits
 {
     [JsonPropertyName("min")]
-    public required Amount Min { get; set; }
+    public required PayoutLimitValue Min { get; set; }
 
     [JsonPropertyName("max")]
-    public required Amount Max { get; set; }
+    public required PayoutLimitValue Max { get; set; }
+}
+
+public sealed class PayoutLimitValue
+{
+    [JsonPropertyName("value")]
+    public required long Value { get; set; }
 }
 
 /// <summary>Active payout schedule returned by the settings endpoint.</summary>
