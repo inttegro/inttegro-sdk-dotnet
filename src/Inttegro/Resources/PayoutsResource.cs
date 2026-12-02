@@ -19,6 +19,29 @@ public class PayoutsResource
         return _client.PostResourceAsync<PayoutSettingsMutation>("/payouts/set_destinations", "settings", payload, cancellationToken);
     }
 
+    /// <summary>Updates the inclusive payout amount range for GHS.</summary>
+    /// <remarks>
+    /// Amounts are integral minor units, so <c>25000</c> represents GHS 250.00.
+    /// The minimum must not exceed the maximum, and both values must be permitted
+    /// by the application's operating policy.
+    /// </remarks>
+    /// <param name="payload">The typed currency-specific payout limits to apply.</param>
+    /// <param name="cancellationToken">A token that can cancel the request.</param>
+    /// <returns>The effective payout settings after the update.</returns>
+    public Task<PayoutSettingsMutation> SetLimitsAsync(SetPayoutLimitsRequest payload, CancellationToken cancellationToken = default) =>
+        _client.PostResourceAsync<PayoutSettingsMutation>("/payouts/set_limits", "settings", payload, cancellationToken);
+
+    /// <summary>Selects when balance transactions become eligible for future payouts.</summary>
+    /// <remarks>
+    /// The selected rule must be permitted by the application's operating policy.
+    /// Changing the rule does not rewrite payouts that have already been created.
+    /// </remarks>
+    /// <param name="payload">The canonical balance-transaction aging rule to apply.</param>
+    /// <param name="cancellationToken">A token that can cancel the request.</param>
+    /// <returns>The effective payout settings after the update.</returns>
+    public Task<PayoutSettingsMutation> SetBTAgingSpecAsync(SetPayoutBTAgingSpecRequest payload, CancellationToken cancellationToken = default) =>
+        _client.PostResourceAsync<PayoutSettingsMutation>("/payouts/set_bt_aging_spec", "settings", payload, cancellationToken);
+
     public Task<PayoutSettingsLookup> SettingsAsync(CancellationToken cancellationToken = default) =>
         _client.PostResourceAsync<PayoutSettingsLookup>("/payouts/settings", "settings", new { }, cancellationToken);
 

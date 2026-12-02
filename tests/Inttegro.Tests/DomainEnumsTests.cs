@@ -22,6 +22,32 @@ public sealed class DomainEnumsTests
     }
 
     [Fact]
+    public void PayoutSettingsRequestsUseClosedWireShapes()
+    {
+        var limits = new SetPayoutLimitsRequest
+        {
+            Limits = new PayoutLimitsInput
+            {
+                Amount = new PayoutAmountLimitsInput
+                {
+                    GHS = new PayoutAmountRangeInput { Min = 25000, Max = 500000 }
+                }
+            }
+        };
+        var aging = new SetPayoutBTAgingSpecRequest
+        {
+            BTAgingSpec = new PayoutBTAgingSpecSelection { Id = PayoutBTAgingSpecId.Hourly48 }
+        };
+
+        Assert.Equal(
+            "{\"limits\":{\"amount\":{\"ghs\":{\"min\":25000,\"max\":500000}}}}",
+            JsonSerializer.Serialize(limits));
+        Assert.Equal(
+            "{\"bt_aging_spec\":{\"id\":\"bt_aging_spec_48_hourly\"}}",
+            JsonSerializer.Serialize(aging));
+    }
+
+    [Fact]
     public void FinancialAccountVariantsUseFocusedNamespaces()
     {
         var account = new FinancialAccount
