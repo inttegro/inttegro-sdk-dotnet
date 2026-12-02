@@ -108,6 +108,7 @@ public enum PayoutBalanceTransactionStatus { [EnumMember(Value = "reserved")] Re
 [JsonConverter(typeof(WireEnumJsonConverter<PayoutFailureReason>))]
 public enum PayoutFailureReason { [EnumMember(Value = "provider_declined")] ProviderDeclined, [EnumMember(Value = "delivery_failed")] DeliveryFailed, [EnumMember(Value = "temporarily_unavailable")] TemporarilyUnavailable, [EnumMember(Value = "unknown")] Unknown }
 
+/// <summary>Canonical balance-transaction aging rules accepted by the payout API.</summary>
 [JsonConverter(typeof(WireEnumJsonConverter<PayoutBTAgingSpecId>))]
 public enum PayoutBTAgingSpecId { [EnumMember(Value = "bt_aging_spec_immediate")] Immediate, [EnumMember(Value = "bt_aging_spec_24_hourly")] Hourly24, [EnumMember(Value = "bt_aging_spec_48_hourly")] Hourly48, [EnumMember(Value = "bt_aging_spec_168_hourly")] Hourly168 }
 

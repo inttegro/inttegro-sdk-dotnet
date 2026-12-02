@@ -10,34 +10,47 @@ public sealed class PayoutSetDestinationsRequest
     public PayoutDestinations? Destinations { get; set; }
 }
 
+/// <summary>Inclusive GHS payout range expressed in pesewas.</summary>
 public sealed class PayoutAmountRangeInput
 {
+    /// <summary>Smallest permitted payout amount, in pesewas.</summary>
     [JsonPropertyName("min")] public required long Min { get; set; }
+    /// <summary>Largest permitted payout amount, in pesewas.</summary>
     [JsonPropertyName("max")] public required long Max { get; set; }
 }
 
+/// <summary>Currency-specific amount ranges accepted by the payout limits operation.</summary>
 public sealed class PayoutAmountLimitsInput
 {
+    /// <summary>Inclusive range for Ghana cedi payouts.</summary>
     [JsonPropertyName("ghs")] public required PayoutAmountRangeInput GHS { get; set; }
 }
 
+/// <summary>Typed payout limits to update.</summary>
 public sealed class PayoutLimitsInput
 {
+    /// <summary>Inclusive amount ranges keyed by supported currency.</summary>
     [JsonPropertyName("amount")] public required PayoutAmountLimitsInput Amount { get; set; }
 }
 
+/// <summary>Request for updating the application's payout amount limits.</summary>
 public sealed class SetPayoutLimitsRequest
 {
+    /// <summary>Payout limit values to apply.</summary>
     [JsonPropertyName("limits")] public required PayoutLimitsInput Limits { get; set; }
 }
 
+/// <summary>Selects one canonical balance-transaction aging rule.</summary>
 public sealed class PayoutBTAgingSpecSelection
 {
+    /// <summary>Stable public identifier for the rule to apply.</summary>
     [JsonPropertyName("id")] public required PayoutBTAgingSpecId Id { get; set; }
 }
 
+/// <summary>Request for changing payout balance-transaction aging.</summary>
 public sealed class SetPayoutBTAgingSpecRequest
 {
+    /// <summary>Rule to use for future payout eligibility checks.</summary>
     [JsonPropertyName("bt_aging_spec")] public required PayoutBTAgingSpecSelection BTAgingSpec { get; set; }
 }
 
