@@ -26,6 +26,9 @@ public class InttegroClient : IDisposable
     public CustomersResource Customers { get; }
     public ProductsResource Products { get; }
     public PricesResource Prices { get; }
+    public CouponsResource Coupons { get; }
+    public DiscountsResource Discounts { get; }
+    public PromotionsResource Promotions { get; }
     public ChimesResource Chimes { get; }
     public SchedulesResource Schedules { get; }
     public BroadcastsResource Broadcasts { get; }
@@ -75,6 +78,9 @@ public class InttegroClient : IDisposable
         Customers = new CustomersResource(_apiClient);
         Products = new ProductsResource(_apiClient);
         Prices = new PricesResource(_apiClient);
+        Coupons = new CouponsResource(_apiClient);
+        Discounts = new DiscountsResource(_apiClient);
+        Promotions = new PromotionsResource(_apiClient);
         Chimes = new ChimesResource(_apiClient);
         Schedules = new SchedulesResource(_apiClient);
         Broadcasts = new BroadcastsResource(_apiClient);
