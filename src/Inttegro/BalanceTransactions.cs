@@ -43,6 +43,29 @@ public class BalanceTransactionAllocationUse
 }
 
 /// <summary>
+/// Amount carried by a balance transaction. Payment transactions populate the
+/// available, pending, and spent partition; refund and payout amounts omit it.
+/// Nullable partition members preserve the distinction between absent and zero.
+/// </summary>
+public class BalanceTransactionAmount
+{
+    [JsonPropertyName("currency")]
+    public Currency Currency { get; set; }
+
+    [JsonPropertyName("value")]
+    public long Value { get; set; }
+
+    [JsonPropertyName("available")]
+    public long? Available { get; set; }
+
+    [JsonPropertyName("pending")]
+    public long? Pending { get; set; }
+
+    [JsonPropertyName("spent")]
+    public long? Spent { get; set; }
+}
+
+/// <summary>
 /// Caller-safe allocation of part of a payment balance transaction. Exactly
 /// one of Refund and Payout is present, matching Type.
 /// </summary>
@@ -99,7 +122,7 @@ public class BalanceTransaction
     public string? OrderId { get; set; }
 
     [JsonPropertyName("amount")]
-    public Amount Amount { get; set; } = new();
+    public BalanceTransactionAmount Amount { get; set; } = new();
 
     [JsonPropertyName("allocations")]
     public IReadOnlyList<BalanceTransactionAllocation>? Allocations { get; set; }
@@ -126,9 +149,6 @@ public class BalanceTransaction
     [JsonPropertyName("paid_at")]
     [Obsolete("Inspect completed Allocations for consumed amounts.")]
     public DateTimeOffset? PaidAt { get; set; }
-
-    [JsonPropertyName("payout_configuration")]
-    public PayoutConfiguration? PayoutConfiguration { get; set; }
 
     [JsonIgnore]
     public string? SourceId => Type switch
