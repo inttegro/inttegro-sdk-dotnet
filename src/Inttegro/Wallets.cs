@@ -3,14 +3,14 @@ using System.Text.Json.Serialization;
 
 namespace Inttegro.Wallets;
 
-[JsonConverter(typeof(Inttegro.WireEnumJsonConverter<WalletType>))]
-public enum WalletType
+[JsonConverter(typeof(Inttegro.WireEnumJsonConverter<Type>))]
+public enum Type
 {
     [EnumMember(Value = "mobile_money")]
     MobileMoney
 }
 
-public sealed class WalletMobileMoney
+public sealed class MobileMoney
 {
     [JsonPropertyName("id")]
     public string? Id { get; set; }
@@ -22,11 +22,11 @@ public sealed class WalletMobileMoney
     public string? Network { get; set; }
 }
 
-public sealed class WalletConfig
+public sealed class Wallet
 {
     [JsonPropertyName("type")]
-    public WalletType Type { get; set; }
+    public Type Type { get; set; }
 
     [JsonPropertyName("mobile_money")]
-    public WalletMobileMoney? MobileMoney { get; set; }
+    public MobileMoney? MobileMoney { get; set; }
 }

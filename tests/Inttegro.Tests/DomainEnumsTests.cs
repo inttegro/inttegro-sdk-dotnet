@@ -17,8 +17,8 @@ public sealed class DomainEnumsTests
         Assert.Equal(RefundFailureReason.Unknown, JsonSerializer.Deserialize<RefundFailureReason>("\"unknown\""));
         Assert.Equal("\"pending\"", JsonSerializer.Serialize(UploadRequestStatus.Pending));
         Assert.Equal("\"sign_in\"", JsonSerializer.Serialize(OTPPurpose.SignIn));
-        Assert.Equal("\"mobile_money\"", JsonSerializer.Serialize(WalletType.MobileMoney));
-        Assert.Equal("\"ghana_bank_account\"", JsonSerializer.Serialize(BankAccountType.GhanaBankAccount));
+        Assert.Equal("\"mobile_money\"", JsonSerializer.Serialize(Inttegro.Wallets.Type.MobileMoney));
+        Assert.Equal("\"ghana_bank_account\"", JsonSerializer.Serialize(Inttegro.BankAccounts.Type.GhanaBankAccount));
     }
 
     [Fact]
@@ -54,14 +54,14 @@ public sealed class DomainEnumsTests
         {
             Fingerprint = "fa_app_123",
             Type = FinancialAccountType.Wallet,
-            Wallet = new WalletConfig
+            Wallet = new Wallet
             {
-                Type = WalletType.MobileMoney,
-                MobileMoney = new WalletMobileMoney { AccountNumber = "233200000000", Network = "mtn" }
+                Type = Inttegro.Wallets.Type.MobileMoney,
+                MobileMoney = new Inttegro.Wallets.MobileMoney { AccountNumber = "233200000000", Network = "mtn" }
             },
-            BankAccount = new BankAccountConfig
+            BankAccount = new BankAccount
             {
-                Type = BankAccountType.GhanaBankAccount,
+                Type = Inttegro.BankAccounts.Type.GhanaBankAccount,
                 GhanaBankAccount = new GhanaBankAccount { Number = "0123456789" }
             }
         };

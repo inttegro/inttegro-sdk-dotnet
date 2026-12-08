@@ -29,10 +29,10 @@ public sealed class OrderPayoutFinancialAccount
     public FinancialAccountType Type { get; set; }
 
     [JsonPropertyName("wallet")]
-    public WalletConfig? Wallet { get; set; }
+    public Wallet? Wallet { get; set; }
 
     [JsonPropertyName("bank_account")]
-    public BankAccountConfig? BankAccount { get; set; }
+    public BankAccount? BankAccount { get; set; }
 
     [JsonPropertyName("dosh_account")]
     public DoshAccount? DoshAccount { get; set; }

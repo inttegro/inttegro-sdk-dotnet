@@ -3,14 +3,14 @@ using System.Text.Json.Serialization;
 
 namespace Inttegro.BankAccounts;
 
-[JsonConverter(typeof(Inttegro.WireEnumJsonConverter<BankAccountType>))]
-public enum BankAccountType
+[JsonConverter(typeof(Inttegro.WireEnumJsonConverter<Type>))]
+public enum Type
 {
     [EnumMember(Value = "ghana_bank_account")]
     GhanaBankAccount
 }
 
-public sealed class BankAccountOwnerAddress
+public sealed class OwnerAddress
 {
     [JsonPropertyName("id")]
     public string? Id { get; set; }
@@ -43,13 +43,13 @@ public sealed class BankAccountOwnerAddress
     public string? Country { get; set; }
 }
 
-public sealed class BankAccountOwner
+public sealed class Owner
 {
     [JsonPropertyName("name")]
     public string? Name { get; set; }
 
     [JsonPropertyName("address")]
-    public BankAccountOwnerAddress? Address { get; set; }
+    public OwnerAddress? Address { get; set; }
 }
 
 public sealed class GhanaBankAccount
@@ -70,16 +70,16 @@ public sealed class GhanaBankAccount
     public string? SwiftCode { get; set; }
 
     [JsonPropertyName("holder")]
-    public BankAccountOwner? Holder { get; set; }
+    public Owner? Holder { get; set; }
 }
 
-public sealed class BankAccountConfig
+public sealed class BankAccount
 {
     [JsonPropertyName("id")]
     public string? Id { get; set; }
 
     [JsonPropertyName("type")]
-    public BankAccountType Type { get; set; }
+    public Type Type { get; set; }
 
     [JsonPropertyName("ghana_bank_account")]
     public GhanaBankAccount? GhanaBankAccount { get; set; }

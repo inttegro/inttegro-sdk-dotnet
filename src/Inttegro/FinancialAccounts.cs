@@ -76,10 +76,10 @@ public sealed class FinancialAccountCreateRequest
     public PullPushConfig? PushConfiguration { get; set; }
 
     [JsonPropertyName("wallet")]
-    public WalletConfig? Wallet { get; set; }
+    public Wallet? Wallet { get; set; }
 
     [JsonPropertyName("bank_account")]
-    public BankAccountConfig? BankAccount { get; set; }
+    public BankAccount? BankAccount { get; set; }
 
     [JsonPropertyName("dosh_account")]
     public DoshAccount? DoshAccount { get; set; }
@@ -88,7 +88,7 @@ public sealed class FinancialAccountCreateRequest
     public CustomDataInput? CustomData { get; set; }
 
     [JsonPropertyName("owner")]
-    public BankAccountOwner? Owner { get; set; }
+    public Owner? Owner { get; set; }
 }
 
 public sealed class FinancialAccount
@@ -133,10 +133,10 @@ public sealed class FinancialAccount
     public string? Reference { get; set; }
 
     [JsonPropertyName("wallet")]
-    public WalletConfig? Wallet { get; set; }
+    public Wallet? Wallet { get; set; }
 
     [JsonPropertyName("bank_account")]
-    public BankAccountConfig? BankAccount { get; set; }
+    public BankAccount? BankAccount { get; set; }
 
     [JsonPropertyName("dosh_account")]
     public DoshAccount? DoshAccount { get; set; }
@@ -145,7 +145,7 @@ public sealed class FinancialAccount
     public CustomData? CustomData { get; set; }
 
     [JsonPropertyName("owner")]
-    public BankAccountOwner? Owner { get; set; }
+    public Owner? Owner { get; set; }
 }
 
 public sealed class FinancialAccountUpdateRequest
@@ -166,7 +166,7 @@ public sealed class FinancialAccountUpdateRequest
     public CustomDataPatch? CustomData { get; set; }
 
     [JsonPropertyName("owner")]
-    public BankAccountOwner? Owner { get; set; }
+    public Owner? Owner { get; set; }
 }
 
 public sealed class FinancialAccountToggleRequest
