@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [15.0.0] - 2026-12-09
+
+- **Breaking:** renamed redundant bank-account and wallet type prefixes.
+- **Breaking:** aligned balance-transaction models to the public contract, including payment amount partitions.
+
 ## [14.2.0] - 2026-12-04
 
 - Added typed coupon, discount, and promotion resources covering their complete
